@@ -43,6 +43,7 @@ class RecorderService : Service() {
         const val EXTRA_HEIGHT = "height"
         const val EXTRA_FPS = "fps"
         @Volatile var isRecording = false
+        @Volatile var startedAtMs = 0L
         private const val SAMPLE_RATE = 48000
         private const val CHANNELS = 2
         private const val CHUNK_FRAMES = 1024
@@ -177,6 +178,7 @@ class RecorderService : Service() {
         hasAudio = useInternal || useMic
         running.set(true)
         isRecording = true
+        startedAtMs = android.os.SystemClock.elapsedRealtime()
 
         threads.add(Thread({ drainVideo() }, "xeno-video").apply { start() })
         if (hasAudio) startAudio(useInternal, useMic, useRoot)
