@@ -6,14 +6,18 @@
 - 🎮 **Internal Audio** — গেম/ভিডিওর ভিতরের শব্দ (Android 10+, `AudioPlaybackCaptureConfiguration`)
 - 🎙️ **Microphone** — আপনার গলা, internal audio-র সাথে mix হয়ে একটাই MP4
 - 🔴 বড় RECORD/STOP বাটন, notification থেকে STOP
-- 📺 Quality: 1080p / 720p, 30 / 60 FPS
+- 📺 Quality: 1080p / 720p, 30 / 60 FPS, bitrate 4–16 Mbps, Landscape/Portrait
+- ✨ Premium dark UI: Home, bottom sheet, Set-up screen, Help / Fix sound issues
+- 🔵 Floating button (optional) — অন্য app-এর উপর থেকে STOP, long-press = বন্ধ
+- ⏱️ Countdown 0 / 3 / 5 সেকেন্ড, battery optimization shortcut
+- 🔜 Coming soon (এখনো হয়নি): Replay last 60s, Livestream, Camera overlay, XENO PRO
 - 💾 ভিডিও সেভ: `Movies/XenoRecorder/`
 - 🔓 **Root Mode (optional, default OFF)** — KernelSU root থাকলে HAL audio আলাদা WAV ফাইলে capture করার চেষ্টা করে (experimental, সব ফোনে কাজ নাও করতে পারে)
 
 ## How to use / ব্যবহার
 1. APK install করুন (Galaxy A07 / Infinix NOTE 50S 5G — Android 10+ লাগবে)
-2. App খুলে Internal Audio + Microphone ON রাখুন
-3. **RECORD** চাপুন → permission দিন → screen capture allow করুন
+2. **Start Recorder** → **Record** চাপুন
+3. Set-up-এ Video/Audio ঠিক করে **Launch recorder** → permission দিন → screen capture allow করুন
 4. শেষ হলে app বা notification থেকে **STOP** চাপুন
 5. ভিডিও পাবেন Gallery / `Movies/XenoRecorder`-এ
 

@@ -42,6 +42,8 @@ class RecorderService : Service() {
         const val EXTRA_ROOT = "root"
         const val EXTRA_HEIGHT = "height"
         const val EXTRA_FPS = "fps"
+        const val EXTRA_BITRATE = "bitrate"
+        const val EXTRA_LANDSCAPE = "landscape"
         @Volatile var isRecording = false
         @Volatile var startedAtMs = 0L
         private const val SAMPLE_RATE = 48000
@@ -125,6 +127,8 @@ class RecorderService : Service() {
         val useRoot = intent.getBooleanExtra(EXTRA_ROOT, false)
         val maxHeight = intent.getIntExtra(EXTRA_HEIGHT, 1080)
         val fps = intent.getIntExtra(EXTRA_FPS, 30)
+        val bitrate = intent.getIntExtra(EXTRA_BITRATE, 8_000_000)
+        val landscape = intent.getBooleanExtra(EXTRA_LANDSCAPE, true)
 
         val mpm = getSystemService(MediaProjectionManager::class.java)
         projection = mpm.getMediaProjection(resultCode, data)
@@ -146,22 +150,25 @@ class RecorderService : Service() {
             ?: throw IllegalStateException("Cannot open output file")
         muxer = MediaMuxer(outputPfd!!.fileDescriptor, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
 
-        // Display size scaled to requested height, even dimensions
+        // Display size: fit into quality box, honour orientation, even dimensions
         val wm = getSystemService(WindowManager::class.java)
         val metrics = DisplayMetrics()
         @Suppress("DEPRECATION") wm.defaultDisplay.getRealMetrics(metrics)
         var width = metrics.widthPixels
         var height = metrics.heightPixels
-        if (height > maxHeight) {
-            width = (width.toFloat() * maxHeight / height).toInt()
-            height = maxHeight
-        }
+        if (landscape && height > width) { val t = width; width = height; height = t }
+        if (!landscape && width > height) { val t = width; width = height; height = t }
+        val longCap = if (maxHeight >= 1080) 1920 else 1280
+        val boxW = if (landscape) longCap else maxHeight
+        val boxH = if (landscape) maxHeight else longCap
+        val scale = min(boxW.toFloat() / width, boxH.toFloat() / height)
+        if (scale < 1f) { width = (width * scale).toInt(); height = (height * scale).toInt() }
         width = max(2, width / 2 * 2); height = max(2, height / 2 * 2)
 
         // Video encoder (H.264, surface input)
         val videoFormat = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
             setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-            setInteger(MediaFormat.KEY_BIT_RATE, if (height >= 1080) 10_000_000 else 6_000_000)
+            setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
             setInteger(MediaFormat.KEY_FRAME_RATE, fps)
             setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2)
         }
