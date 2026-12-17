@@ -670,7 +670,7 @@ class MainActivity : Activity() {
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             setGravity(Gravity.BOTTOM)
             setBackgroundDrawableResource(android.R.color.transparent)
-            setWindowAnimations(R.style.Anim_BottomSheet)
+            setWindowAnimations(R.style.AnimBottomSheet)
         }
     }
     private fun showStartSheet() {
