@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#0D1526" android:centerColor="#070B16"
+                android:endColor="#05070F" android:angle="270" />
+        </shape>
+    </item>
+    <item android:width="220dp" android:height="245dp" android:gravity="center">
+        <bitmap android:src="@drawable/xeno_logo" android:gravity="center" />
+    </item>
+</layer-list>

@@ -7,7 +7,8 @@
 - 🎙️ **Microphone** — আপনার গলা, internal audio-র সাথে mix হয়ে একটাই MP4
 - 🔴 বড় RECORD/STOP বাটন, notification থেকে STOP
 - 📺 Quality: 1080p / 720p, 30 / 60 FPS, bitrate 4–16 Mbps, Landscape/Portrait
-- ✨ Premium dark UI: Home, bottom sheet, Set-up screen, Help / Fix sound issues
+- ✨ Premium dark UI (v1.3): glassmorphism cards, splash screen, pulsing record button, shimmer XENO PRO banner, animated bottom sheet, Help / Fix sound issues
+- 🎬 Recent recordings with thumbnails, duration/size, tap to play, share, delete
 - 🔵 Floating button (optional) — অন্য app-এর উপর থেকে STOP, long-press = বন্ধ
 - ⏱️ Countdown 0 / 3 / 5 সেকেন্ড, battery optimization shortcut
 - 🔜 Coming soon (এখনো হয়নি): Replay last 60s, Livestream, Camera overlay, XENO PRO
